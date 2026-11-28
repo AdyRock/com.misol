@@ -274,5 +274,8 @@
 	},
 	"0.2.36": {
 		"en": "Validate and restrict port input to range 1024-65535."
+	},
+	"0.2.37": {
+		"en": "Prevent duplicate gateway discovery packets from triggering overlapping TCP configuration requests."
 	}
 }

@@ -97,6 +97,7 @@ class MyApp extends Homey.App
 		this.runsListener();
 		this.detectedGateways = [];
 		this.gateways = [];
+		this.gatewayConfigurationPromises = new Map();
 
 		this.homey.settings.on('set', key =>
 		{
@@ -1200,7 +1201,13 @@ class MyApp extends Homey.App
 	// installations where broadcast never reaches the gateway can still be configured.
 	configureGateway(ipAddress)
 	{
-		return new Promise((resolve, reject) =>
+		const existingConfiguration = this.gatewayConfigurationPromises.get(ipAddress);
+		if (existingConfiguration)
+		{
+			return existingConfiguration;
+		}
+
+		const configuration = new Promise((resolve, reject) =>
 		{
 			if (!this.homeyIP)
 			{
@@ -1480,6 +1487,17 @@ class MyApp extends Homey.App
 				finish(new Error(`Connection to ${ipAddress} closed before settings were confirmed`));
 			});
 		});
+
+		this.gatewayConfigurationPromises.set(ipAddress, configuration);
+		const clearConfiguration = () =>
+		{
+			if (this.gatewayConfigurationPromises.get(ipAddress) === configuration)
+			{
+				this.gatewayConfigurationPromises.delete(ipAddress);
+			}
+		};
+		configuration.then(clearConfiguration, clearConfiguration);
+		return configuration;
 	}
 
 	createBroadcastServer()

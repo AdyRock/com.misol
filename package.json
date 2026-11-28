@@ -1,6 +1,6 @@
 {
   "name": "com.misol",
-  "version": "0.2.36",
+  "version": "0.2.37",
   "main": "app.js",
   "scripts": {
     "build": "tsc"
