@@ -1,0 +1,18 @@
+{
+  "type": "number",
+  "title": {
+    "en": "Depth (mm)",
+    "nl": "Diepte (mm)",
+    "de": "Tiefe (mm)"
+  },
+  "units": {
+    "en": "mm",
+    "nl": "mm",
+    "de": "mm"
+  },
+  "decimals": 0,
+  "getable": true,
+  "setable": false,
+  "uiComponent": "sensor",
+  "icon": "/assets/rain.svg"
+}

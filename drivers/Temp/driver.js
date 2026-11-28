@@ -26,7 +26,7 @@ class TempDriver extends Driver
             {
                 const tempXMeter = "temp" + i + "f";
                 const humXMeter = "humidity" + i;
-                if (gateway[tempXMeter] && !gateway[humXMeter])
+                if (gateway[tempXMeter] !== undefined && gateway[tempXMeter] !== null && gateway[tempXMeter] !== "" && !gateway[humXMeter])
                 {
                     const meter = { name: `Temperature : Channel ${i}`, data: { id: gateway.PASSKEY + "_" + i, PASSKEY: gateway.PASSKEY, meterNumber: i } };
                     devices.push(meter);

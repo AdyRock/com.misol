@@ -14,6 +14,7 @@
 	"capabilities": [
 		"measure_distance",
 		"measure_distance.depth",
+		"measure_distance_depth_mm",
 		"measure_battery"
 	],
 	"capabilitiesOptions": {
@@ -22,6 +23,16 @@
 				"en": "Depth",
 				"nl": "Diepte",
 				"de": "Tiefe"
+			}
+		},
+		"measure_distance_depth_mm": {
+			"title": {
+				"en": "Depth (mm)",
+				"nl": "Diepte (mm)",
+				"de": "Tiefe (mm)"
+			},
+			"units": {
+				"en": "mm"
 			}
 		}
 	},

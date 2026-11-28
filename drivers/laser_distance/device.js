@@ -82,6 +82,16 @@ class LaserDevice extends Device
 				this.setCapabilityValue('measure_distance.depth', depth).catch(this.homey.app.logError);
 			}
 
+			if (!this.hasCapability('measure_distance_depth_mm'))
+			{
+				await this.addCapability('measure_distance_depth_mm').catch(this.homey.app.logError);
+			}
+			const depthMm = Number(gateway['depth_ch' + dd.meterNumber]);
+			if (depthMm != this.getCapabilityValue('measure_distance_depth_mm'))
+			{
+				this.setCapabilityValue('measure_distance_depth_mm', depthMm).catch(this.homey.app.logError);
+			}
+
 			var batteryType = this.getSetting('batteryType');
 			const batV = Number(gateway['ldsbatt' + dd.meterNumber]);
 			var batP = 0;

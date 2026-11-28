@@ -277,5 +277,8 @@
 	},
 	"0.2.37": {
 		"en": "Prevent duplicate gateway discovery packets from triggering overlapping TCP configuration requests."
+	},
+	"0.2.38": {
+		"en": "Add support for discovering WN34S soil temperature sensors and reading their battery status. Fix WFC01 and WFC02 accumulated water volume calculations and add a millimetre depth reading for laser distance sensors."
 	}
 }

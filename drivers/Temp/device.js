@@ -74,9 +74,12 @@ class TempDevice extends Device
 
                 this.setCapabilityValue('measure_temperature', (Number(gateway['temp' + dd.meterNumber + 'f']) -32) * 5 / 9).catch(this.homey.app.logError);
 
-                if (gateway['batt' + dd.meterNumber])
+                const batteryField = gateway['batt' + dd.meterNumber] !== undefined
+                    ? 'batt' + dd.meterNumber
+                    : 'temp' + dd.meterNumber + 'batt';
+                if (gateway[batteryField] !== undefined)
                 {
-                    const batV = Number(gateway['batt' + dd.meterNumber]);
+                    const batV = Number(gateway[batteryField]);
                     if (batV > 0)
                     {
                         if (!this.hasCapability('measure_battery'))
