@@ -26,4 +26,6 @@ The gateway should start pushing data to Homey. Once the app has received the fi
 
 The gateway also provides temperature, humidity and pressure data.
 
+The WN38 Black Globe Thermometer can be added after a gateway reports it. It displays black globe temperature, wet-bulb globe temperature (WBGT), and battery voltage.
+
 For Homey to access the devices, they need to be connected to the gateway as per the manufacturer instructions.

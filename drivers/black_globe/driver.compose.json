@@ -1,0 +1,66 @@
+{
+    "name": {
+        "en": "WN38 Black Globe Thermometer",
+        "nl": "WN38 Zwartebolthermometer",
+        "de": "WN38 Black Globe - Temperatursensor"
+    },
+    "platforms": ["local"],
+    "connectivity": ["lan"],
+    "class": "sensor",
+    "capabilities": [
+        "measure_temperature",
+        "measure_temperature.wbgt",
+        "measure_voltage.battery"
+    ],
+    "capabilitiesOptions": {
+        "measure_temperature": {
+            "title": {
+                "en": "Black Globe Temperature",
+                "nl": "Zwarteboltemperatuur",
+                "de": "Black Globe - Temperatur"
+            },
+            "decimals": 1
+        },
+        "measure_temperature.wbgt": {
+            "title": {
+                "en": "Wet-Bulb Globe Temperature",
+                "nl": "Natteboltemperatuur",
+                "de": "Feuchtkugeltemperatur (WBGT)"
+            },
+            "decimals": 1
+        },
+        "measure_voltage.battery": {
+            "title": {
+                "en": "Battery Voltage",
+                "nl": "Batterijspanning",
+                "de": "Batteriespannung"
+            },
+            "units": { "en": "V" }
+        }
+    },
+    "pair": [
+        { "id": "connect", "navigation": { "next": "list_my_devices" } },
+        { "id": "list_my_devices", "template": "list_devices", "navigation": { "next": "add_my_devices" } },
+        { "id": "add_my_devices", "template": "add_devices" }
+    ],
+    "settings": [
+        {
+            "id": "gatewayID",
+            "type": "label",
+            "label": { "en": "Gateway ID" },
+            "value": "",
+            "hint": { "en": "Shows the ID of the gateway.", "de": "Zeigt die ID des Gateways." }
+        },
+        {
+            "id": "stationType",
+            "type": "label",
+            "label": { "en": "Station Type", "de": "Stationstyp" },
+            "value": "",
+            "hint": { "en": "Shows the type of gateway.", "de": "Zeigt den Stationstyp." }
+        }
+    ],
+    "images": {
+        "small": "/drivers/black_globe/assets/images/small.png",
+        "large": "/drivers/black_globe/assets/images/large.png"
+    }
+}
