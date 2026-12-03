@@ -71,6 +71,7 @@ class MyApp extends Homey.App
 		catch (err)
 		{
 			this.updateLog(`Error getting homey IP: ${err.message}`, 0);
+			this.scheduleHomeyAddressRetry();
 		}
 
 		const savedPort = this.homey.settings.get('port');
@@ -894,6 +895,34 @@ class MyApp extends Homey.App
 			return 7777;
 		}
 		return port;
+	}
+
+	scheduleHomeyAddressRetry()
+	{
+		if (this.homeyIP)
+		{
+			return;
+		}
+
+		this.homey.setTimeout(async () =>
+		{
+			try
+			{
+				const homeyLocalURL = await this.homey.cloud.getLocalAddress();
+				this.updateLog(`Homey IP: ${homeyLocalURL}`, 0);
+				this.homeyIP = homeyLocalURL.split(':')[0];
+
+				if (this.homey.settings.get('autoConfigEnabled'))
+				{
+					this.createBroadcastServer();
+				}
+			}
+			catch (err)
+			{
+				this.updateLog(`Error getting homey IP: ${err.message}`, 0);
+				this.scheduleHomeyAddressRetry();
+			}
+		}, 60000);
 	}
 
 	varToString(source)

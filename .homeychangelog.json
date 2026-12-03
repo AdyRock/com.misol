@@ -283,5 +283,8 @@
   },
   "0.2.39": {
     "en": "Added support for the WN38 Black Globe Thermometer."
+  },
+  "0.2.40": {
+    "en": "Retry retrieving Homey's local address after network connectivity is unavailable so gateway discovery can start when connectivity returns."
   }
 }
