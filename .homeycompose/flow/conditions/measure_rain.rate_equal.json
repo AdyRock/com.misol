@@ -10,7 +10,7 @@
 		"de": "Dieser Flow wird fortgesetzt, wenn die Regenrate gleich/ungleich dem eingestellten Wert ist."
     },
     "titleFormatted": {
-        "en": "The rain rate is !{{equal|not equal}} to [[value]]mm/hr",
+        "en": "The rain rate is !{{equal|not equal}} to [[value]]mm/h",
 		"nl": "De regenintensiteit is !{{gelijk aan|niet gelijk aan}} [[value]]mm/u",
 		"de": "Das Regenrate ist !{{gleich|nicht gleich}} [[value]]mm/h"
     },

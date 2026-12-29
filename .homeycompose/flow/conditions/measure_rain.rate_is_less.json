@@ -10,7 +10,7 @@
 		"de": "Dieser Flow wird fortgesetzt, wenn die Regenrate kleiner/gleich der eingestellten Wert ist."
     },
     "titleFormatted": {
-        "en": "The rain rate is !{{is|is not}} less than [[value]]mm/hr",
+        "en": "The rain rate is !{{is|is not}} less than [[value]]mm/h",
 		"nl": "De regenintensiteit is !{{is|is niet}} minder dan [[value]]mm/u",
 		"de": "Die Regenrate ist !{{ist|ist nicht}} kleiner als [[value]]mm/h"
     },
